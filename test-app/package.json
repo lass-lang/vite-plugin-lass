@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@lass-lang/vite-plugin-lass": "workspace:*",
+    "@lass-lang/vite-plugin-lass": "workspace:^",
     "vite": "^6.0.0"
   }
 }
