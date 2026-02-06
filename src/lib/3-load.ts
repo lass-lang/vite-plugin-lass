@@ -7,9 +7,12 @@
  * 3. Execute in isolation to get CSS string
  * 4. Return CSS to Vite's CSS pipeline
  *
- * Note: Execution happens in isolation (data: URL), so shared
- * mutable state doesn't work. The transform hook puts JS in
- * Vite's module graph, but CSS extraction is separate.
+ * Note on module graph participation (Story 2.6):
+ * - The transform hook (Step 2) puts JS preamble code in Vite's real module graph
+ * - Imports and mutations in preamble DO participate in the module graph
+ * - This load hook executes in isolation (data: URL) only for CSS extraction
+ * - The isolation here is intentional: we just need the CSS output string
+ * - Module graph benefits (shared state, HMR) come from the transform hook
  */
 
 import { readFile } from 'node:fs/promises';

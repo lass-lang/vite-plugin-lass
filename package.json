@@ -18,7 +18,8 @@
     "build": "tsc",
     "clean": "rm -rf dist",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:integration": "vitest run --config vitest.browser.config.ts"
   },
   "dependencies": {
     "@lass-lang/core": "workspace:^"
@@ -27,9 +28,11 @@
     "vite": "^5.0.0 || ^6.0.0"
   },
   "devDependencies": {
+    "@vitest/browser-playwright": "^4.0.18",
+    "playwright": "^1.58.2",
     "typescript": "^5.7.0",
     "vite": "^6.0.0",
-    "vitest": "^2.1.0"
+    "vitest": "^4.0.18"
   },
   "keywords": [
     "lass",

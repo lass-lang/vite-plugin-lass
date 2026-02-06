@@ -4,3 +4,4 @@ coverage/
 *.log
 test-app/node_modules/
 test-app/dist/
+__screenshots__/

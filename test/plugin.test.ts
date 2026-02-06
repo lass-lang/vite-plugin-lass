@@ -157,6 +157,18 @@ describe('vite-plugin-lass', () => {
       expect(result).toBe('/project/theme.lass');
     });
 
+    it('should resolve .lass files without importer or config using cwd fallback', () => {
+      const plugin = lass();
+      const resolveId = getResolveId(plugin);
+
+      // No configResolved called, no importer - should use process.cwd()
+      const result = resolveId('fallback.lass', undefined);
+
+      // Should resolve relative to cwd
+      expect(result).toContain('fallback.lass');
+      expect(result).not.toContain('undefined');
+    });
+
     it('should resolve CSS virtual module requests', () => {
       const plugin = lass();
       const resolveId = getResolveId(plugin);

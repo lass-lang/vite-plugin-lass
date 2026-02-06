@@ -1,0 +1,19 @@
+/**
+ * Test fixture: Lass file that mutates shared state.
+ * 
+ * This demonstrates the "killer feature" - preamble code
+ * participates in Vite's real module graph, so mutations
+ * to imported objects persist across module boundaries.
+ */
+
+import { state } from './shared-state.js'
+
+// This mutation should persist and be visible to other modules
+state.value = 'from-lass'
+
+---
+/* CSS output - confirms the file was processed */
+.mutation-test {
+  color: blue;
+  border: 1px solid green;
+}
