@@ -1,0 +1,49 @@
+{
+  "name": "@lass-lang/vite-plugin-lass",
+  "version": "0.0.1",
+  "description": "Vite plugin for Lass language",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@lass-lang/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vite": "^5.0.0 || ^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
+  },
+  "keywords": [
+    "lass",
+    "vite",
+    "vite-plugin",
+    "css"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lass-lang/vite-plugin-lass.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lass-lang/vite-plugin-lass/issues"
+  },
+  "homepage": "https://github.com/lass-lang/vite-plugin-lass#readme"
+}

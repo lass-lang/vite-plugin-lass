@@ -1,0 +1,38 @@
+/**
+ * Story 2.6: Module Graph Integration Demo
+ *
+ * This Lass file demonstrates that the preamble is a real JS module
+ * that participates in Vite's module graph. Imports are resolved
+ * through Vite's normal resolution pipeline.
+ *
+ * NOTE: The full module graph mutation feature (sharing mutable state
+ * between Lass and JS files) works in dev mode but has limitations in
+ * build mode due to CSS extraction happening before module execution.
+ */
+
+import tokens from './tokens.json' with { type: 'json' }
+
+const primary = tokens.colors.primary
+const secondary = tokens.colors.secondary
+
+---
+/* Module Graph Demo Styles */
+.module-graph-demo {
+  padding: 1rem;
+  border: 2px solid {{ primary }};
+  border-radius: 8px;
+  margin-top: 1rem;
+  background: linear-gradient(135deg, {{ primary }} 0%, {{ secondary }} 100%);
+  color: white;
+}
+
+.module-graph-demo-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.module-graph-demo-status {
+  font-family: monospace;
+  font-size: 0.9rem;
+}

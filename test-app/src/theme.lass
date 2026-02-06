@@ -1,0 +1,23 @@
+/* Lass theme file for testing Vite plugin integration */
+
+/* Indicator that theme.lass loaded */
+.lass-imported::after {
+  content: "\2705" / "SUCCESS";
+}
+
+
+:root {
+  --fgColor: #000;
+  --bgColor: #FAFAFA;
+
+  --cardBgColor: #FFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fgColor: #E0E0E0;
+    --bgColor: #1A1A1A;
+
+    --cardBgColor: #2A2A2A;
+  }
+}

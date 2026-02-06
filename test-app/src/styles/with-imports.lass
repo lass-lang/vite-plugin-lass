@@ -1,0 +1,22 @@
+// Story 2.2: Preamble with imports test
+// Demonstrates imports in preamble resolving server-side
+
+import tokens from './tokens.json'
+
+const primary = tokens.colors.primary
+const secondary = tokens.colors.secondary
+
+---
+/* Styles using imported design tokens */
+
+.imported-test {
+  padding: 1rem;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.imported-test-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}

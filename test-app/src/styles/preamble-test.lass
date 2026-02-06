@@ -1,0 +1,31 @@
+// Story 2.2: Preamble Execution Test
+// Story 2.3: Expression Interpolation Test
+// Demonstrates preamble code executing server-side with {{ }} expressions
+
+const primaryColor = '#1d4ed8'
+const secondaryColor = '#047857'
+const spacing = '1rem'
+const borderRadius = 8
+
+// Function to demonstrate function calls in expressions
+function px(n) { return n + 'px' }
+
+---
+/* Preamble test styles - using expression interpolation */
+
+.preamble-test {
+  padding: {{ spacing }};
+  background: linear-gradient(135deg, {{ primaryColor }} 0%, {{ secondaryColor }} 100%);
+  color: white;
+  border-radius: {{ px(borderRadius) }};
+  margin-top: 1.5rem;
+}
+
+.preamble-test-title {
+  font-weight: 600;
+  margin-bottom: {{ spacing === '1rem' ? '0.5rem' : '0.25rem' }};
+}
+
+.preamble-imported::after {
+  content: "\2705" / "SUCCESS";
+}

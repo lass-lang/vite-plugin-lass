@@ -1,0 +1,49 @@
+/* CSS baseline for testing Vite's CSS pipeline */
+
+* {
+  box-sizing: border-box;
+}
+
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--fgColor);
+  background: var(--bgColor);
+}
+
+/* Centered content with optimal reading width (40-60 chars) */
+main,
+#app {
+  max-width: 38em;
+  margin: 0 auto;
+}
+
+dt {
+  float: left;
+}
+dt::after {
+  content: ": ";
+  margin-right: 1ch;
+}
+
+/* Indicator that reset.css loaded */
+.css-imported::after {
+  content: "\2705" / "SUCCESS";
+}
