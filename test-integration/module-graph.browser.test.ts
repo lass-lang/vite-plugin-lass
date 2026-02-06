@@ -4,9 +4,9 @@
  * 
  * These tests run in a real browser via Vitest browser mode with Playwright.
  * They verify that Lass preamble code participates in Vite's real module graph,
- * enabling the "killer feature": shared mutable state between JS and Lass files.
+ * enabling shared mutable state between JS and Lass files.
  * 
- * AC1: Module Graph Participation (The Killer Feature)
+ * AC1: Module Graph Participation
  * - When a Lass file imports and mutates a shared JS module
  * - That mutation should be visible to other modules importing the same shared module
  * 
@@ -20,7 +20,7 @@
 
 import { describe, it, expect } from 'vitest';
 
-describe('Module Graph Integration (AC1: The Killer Feature)', () => {
+describe('Module Graph Integration (AC1)', () => {
   it('should persist mutations from Lass preamble across module boundaries', async () => {
     // Import the main module which:
     // 1. First imports shared-state.ts (state.value = 'initial')
@@ -28,7 +28,6 @@ describe('Module Graph Integration (AC1: The Killer Feature)', () => {
     // 3. Exports getStateValue() to read the current state
     const { getStateValue, state } = await import('./fixtures/main.js');
 
-    // THE KILLER FEATURE TEST:
     // If module graph integration works, the mutation from mutation.lass
     // should be visible here. The state.value should be 'from-lass'.
     //

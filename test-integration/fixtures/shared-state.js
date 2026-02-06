@@ -4,7 +4,7 @@
  * This module exports a mutable object that can be modified by any
  * module that imports it - including Lass preambles.
  * 
- * The "killer feature" test: when a Lass file imports this module
+ * Module graph integration test: when a Lass file imports this module
  * and mutates `state.value`, that mutation should be visible to
  * other modules that import the same shared-state module.
  */

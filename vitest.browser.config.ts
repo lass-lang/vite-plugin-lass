@@ -6,7 +6,7 @@
  * 
  * The key test case: when a Lass preamble mutates a shared JS module,
  * that mutation should be visible to other modules that import the same
- * shared module. This is the "killer feature" that differentiates Lass.
+ * shared module. This is what differentiates Lass from other CSS preprocessors.
  */
 
 import { defineConfig } from 'vitest/config';

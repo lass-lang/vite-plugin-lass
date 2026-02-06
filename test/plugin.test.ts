@@ -14,7 +14,7 @@
  *    - Injects CSS virtual module import
  * 3. load: CSS virtual module (.lass.css) -> execute JS -> return CSS string
  *
- * This enables the "killer feature": preamble imports participate in Vite's
+ * This enables module graph integration: preamble imports participate in Vite's
  * real module graph, so mutations persist across module boundaries.
  */
 
