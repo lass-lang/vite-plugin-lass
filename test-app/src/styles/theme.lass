@@ -11,6 +11,9 @@
   --bgColor: #FAFAFA;
 
   --cardBgColor: #FFF;
+
+  accent-color: tan;
+  --cardShadow: 1px 1px 0 @accent-color;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,5 +22,6 @@
     --bgColor: #1A1A1A;
 
     --cardBgColor: #2A2A2A;
+
   }
 }
