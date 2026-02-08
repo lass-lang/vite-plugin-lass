@@ -14,7 +14,8 @@
  */
 
 import { readFile } from 'node:fs/promises';
-import { LASS_EXT, LASS_FILE_RE, LASS_CSS_SUFFIX } from './constants.js';
+import { LASS_FILE_RE } from './constants.js';
+import { toVirtualCssPath } from './plugin-utils.js';
 import { transpileSource } from './utils.js';
 import { trackForHMR } from './state.js';
 
@@ -50,7 +51,7 @@ export function createTransform(verbose: boolean) {
       }
 
       // CSS virtual module ID triggers Vite's CSS pipeline
-      const cssVirtualModuleId = id.slice(0, -LASS_EXT.length) + LASS_CSS_SUFFIX;
+      const cssVirtualModuleId = toVirtualCssPath(id);
 
       trackForHMR(id, cssVirtualModuleId, dependencies);
 

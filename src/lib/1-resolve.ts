@@ -9,13 +9,14 @@
 
 import type { ResolvedConfig } from 'vite';
 import { resolve, dirname } from 'node:path';
-import { LASS_EXT, LASS_FILE_RE, LASS_CSS_SUFFIX } from './constants.js';
-import { normalizePath, isCssVirtualModule } from './utils.js';
+import { LASS_FILE_RE, LASS_EXT, VITE_VIRTUAL_PREFIX } from './constants.js';
+import { isVirtualCssPath } from './plugin-utils.js';
+import { normalizePath } from './utils.js';
 
 export function createResolveId(getConfig: () => ResolvedConfig | undefined) {
   return function resolveId(source: string, importer: string | undefined): string | null {
-    // Handle CSS virtual module requests
-    if (isCssVirtualModule(source)) {
+    // Handle CSS virtual module requests (.lass.css or .lass.module.css)
+    if (isVirtualCssPath(source)) {
       return source;
     }
 
@@ -30,9 +31,12 @@ export function createResolveId(getConfig: () => ResolvedConfig | undefined) {
 
     const normalizedPath = normalizePath(resolved);
 
-    // For CSS Modules (.module.lass), return virtual .module.css
+    // For CSS Modules (.module.lass), return Vite virtual .module.css
+    // Vite-specific: Uses \0 prefix and .module.css suffix for CSS Modules handling
+    // This differs from the shared convention (.lass.module.css) because Vite
+    // requires .module.css suffix for its CSS Modules scoping.
     if (normalizedPath.includes('.module.')) {
-      return '\0' + normalizedPath.slice(0, -LASS_EXT.length) + '.css';
+      return VITE_VIRTUAL_PREFIX + normalizedPath.slice(0, -LASS_EXT.length) + '.css';
     }
 
     // For regular .lass files, return the actual path

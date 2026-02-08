@@ -24,7 +24,7 @@ import {
   extractLassPathFromCssModulesVirtual,
   transpileSource,
   rewriteImportsForExecution,
-  executeModule,
+  injectStyle,
 } from './utils.js';
 
 interface LoadContext {
@@ -59,7 +59,7 @@ export function createLoad(verbose: boolean) {
       );
 
       const executableCode = rewriteImportsForExecution(transpiled, lassDir);
-      const css = await executeModule(executableCode);
+      const css = await injectStyle(executableCode);
 
       return css;
     } catch (error) {

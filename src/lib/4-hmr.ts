@@ -7,7 +7,8 @@
  */
 
 import type { ModuleNode, HmrContext } from 'vite';
-import { LASS_EXT, LASS_FILE_RE, LASS_CSS_SUFFIX } from './constants.js';
+import { LASS_FILE_RE } from './constants.js';
+import { toVirtualCssPath } from './plugin-utils.js';
 import { depToLassMap } from './state.js';
 
 /**
@@ -32,7 +33,7 @@ export function findAffectedModules(
       }
     }
 
-    const cssVirtualId = file.slice(0, -LASS_EXT.length) + LASS_CSS_SUFFIX;
+    const cssVirtualId = toVirtualCssPath(file);
     const cssMod = server.moduleGraph.getModuleById(cssVirtualId);
     if (cssMod) {
       server.moduleGraph.invalidateModule(cssMod);
@@ -54,7 +55,7 @@ export function findAffectedModules(
         }
       }
 
-      const cssVirtualId = lassPath.slice(0, -LASS_EXT.length) + LASS_CSS_SUFFIX;
+      const cssVirtualId = toVirtualCssPath(lassPath);
       const cssMod = server.moduleGraph.getModuleById(cssVirtualId);
       if (cssMod) {
         server.moduleGraph.invalidateModule(cssMod);
