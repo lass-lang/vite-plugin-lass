@@ -73,8 +73,8 @@ describe('vite-plugin-lass', () => {
   let testDir: string;
 
   beforeEach(async () => {
-    // Create a temporary test directory
-    testDir = join(tmpdir(), `lass-test-${Date.now()}`);
+    // Create a temporary test directory with unique name to avoid collisions
+    testDir = join(tmpdir(), `lass-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
     await mkdir(testDir, { recursive: true });
   });
 
