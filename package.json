@@ -27,7 +27,8 @@
     "release": "pnpm build && changeset publish"
   },
   "dependencies": {
-    "@lass-lang/core": "^0.0.1"
+    "@lass-lang/core": "^0.0.1",
+    "@lass-lang/plugin-utils": "^0.0.1"
   },
   "peerDependencies": {
     "vite": "^5.0.0 || ^6.0.0"
