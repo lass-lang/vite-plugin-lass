@@ -2,6 +2,7 @@
   "name": "@lass-lang/vite-plugin-lass",
   "version": "0.0.1",
   "description": "Vite plugin for Lass language",
+  "author": "Long-lazuli",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,7 +13,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc",
@@ -38,8 +40,14 @@
     "lass",
     "vite",
     "vite-plugin",
-    "css"
+    "css",
+    "preprocessor",
+    "styling",
+    "hmr"
   ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
