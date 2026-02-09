@@ -515,7 +515,7 @@ const right = 20
   });
 
   describe('array auto-join (Story 2.4)', () => {
-    it('should auto-join arrays with empty string', async () => {
+    it('should auto-join arrays with space separator', async () => {
       const plugin = lass();
       const load = getLoad(plugin);
 
@@ -532,9 +532,9 @@ const right = 20
       const cssVirtualId = getCssVirtualId(lassFile);
       const result = await load(cssVirtualId);
 
-      // Arrays should be joined with empty string
+      // Arrays should be joined with space separator
       expect(result).toBe(`:root {
-  --primary: blue;--secondary: red;
+  --primary: blue; --secondary: red;
 }`);
     });
 
