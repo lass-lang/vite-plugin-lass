@@ -1,3 +1,4 @@
+---
 // Story 2.2: Preamble Execution Test
 // Story 2.3: Expression Interpolation Test
 // Demonstrates preamble code executing server-side with {{ }} expressions

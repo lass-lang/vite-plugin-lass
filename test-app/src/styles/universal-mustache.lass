@@ -1,3 +1,4 @@
+---
 /* Story 2.5: Universal {{ }} Processing Test */
 const version = "2.5.0"
 const author = "Lass Team"
