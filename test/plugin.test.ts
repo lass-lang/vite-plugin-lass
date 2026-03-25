@@ -1045,3 +1045,39 @@ import { spacing } from './layout.js'
     });
   });
 });
+
+describe('TypeScript mode configuration', () => {
+  it('defaults to TypeScript mode (useJS: false)', () => {
+    const plugin = lass();
+    expect(plugin.name).toBe('vite-plugin-lass');
+    // configResolved hook should exist (tsconfig detection happens there)
+    expect(plugin.configResolved).toBeDefined();
+  });
+
+  it('accepts useJS: true for JavaScript mode', () => {
+    const plugin = lass({ useJS: true });
+    expect(plugin.name).toBe('vite-plugin-lass');
+    expect(plugin.configResolved).toBeDefined();
+  });
+
+  it('accepts useJS: false for explicit TypeScript mode', () => {
+    const plugin = lass({ useJS: false });
+    expect(plugin.name).toBe('vite-plugin-lass');
+    expect(plugin.configResolved).toBeDefined();
+  });
+
+  it('accepts verbose option alongside useJS option', () => {
+    const plugin = lass({ verbose: true, useJS: true });
+    expect(plugin.name).toBe('vite-plugin-lass');
+    expect(plugin.configResolved).toBeDefined();
+  });
+
+  it('configResolved hook runs tsconfig detection with project root', () => {
+    const plugin = lass({ verbose: false });
+    // Simulate Vite calling configResolved with a resolved config
+    const mockConfig = { root: process.cwd() } as any;
+    expect(() => {
+      (plugin.configResolved as Function)(mockConfig);
+    }).not.toThrow();
+  });
+});

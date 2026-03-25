@@ -33,16 +33,27 @@ import { createResolveId } from './lib/1-resolve.js';
 import { createTransform } from './lib/2-transform.js';
 import { createLoad } from './lib/3-load.js';
 import { createHandleHotUpdate } from './lib/4-hmr.js';
+import { detectTsconfig } from '@lass-lang/plugin-utils';
 
 /**
  * Creates a Vite plugin for processing .lass files with full module graph participation.
+ *
+ * TypeScript is the first-class citizen for Script Preambles (default behavior).
+ * Use `useJS: true` to explicitly opt into JavaScript mode.
  *
  * @param options - Plugin configuration options
  * @returns Vite plugin
  */
 export function lass(options: LassPluginOptions = {}): Plugin {
-  const { verbose = false } = options;
+  const { verbose = false, useJS = false } = options;
   let config: ResolvedConfig | undefined;
+
+  // TypeScript mode is the default (first-class citizen)
+  // NOTE: useTypeScript/hasTsconfig are architecture preparation — the transpiler core
+  // does not yet differentiate TS vs JS. These flags will be wired to downstream
+  // transforms when the core adds TypeScript support. For now they are logged only.
+  const useTypeScript = !useJS;
+  let hasTsconfig = false;
 
   return {
     name: 'vite-plugin-lass',
@@ -50,6 +61,14 @@ export function lass(options: LassPluginOptions = {}): Plugin {
 
     configResolved(resolvedConfig) {
       config = resolvedConfig;
+
+      // Detect tsconfig.json using Vite's resolved project root (not process.cwd())
+      hasTsconfig = useTypeScript && detectTsconfig(resolvedConfig.root);
+
+      if (verbose) {
+        console.log(`[vite-plugin-lass] TypeScript mode: ${useTypeScript}`);
+        console.log(`[vite-plugin-lass] Type-checking: ${hasTsconfig} (root: ${resolvedConfig.root})`);
+      }
     },
 
     // Step 1: Resolve .lass imports and CSS virtual module requests
