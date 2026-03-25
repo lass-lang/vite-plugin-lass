@@ -217,7 +217,8 @@ describe('vite-plugin-lass', () => {
       const lassFile = join(testDir, 'imports.lass');
       await writeFile(
         lassFile,
-        `import { ref } from './shared.js'
+        `---
+import { ref } from './shared.js'
 ref.value = 'updated'
 ---
 .box { color: red; }`
@@ -277,7 +278,8 @@ ref.value = 'updated'
 
       // Create a test .lass file with preamble
       const lassFile = join(testDir, 'preamble.lass');
-      await writeFile(lassFile, `const color = "blue"
+      await writeFile(lassFile, `---
+const color = "blue"
 ---
 .body { color: red; }`);
 
@@ -295,7 +297,8 @@ ref.value = 'updated'
 
       // Create a test .lass file with console.log in preamble
       const lassFile = join(testDir, 'sideeffect.lass');
-      await writeFile(lassFile, `console.log("preamble executed")
+      await writeFile(lassFile, `---
+console.log("preamble executed")
 ---
 .test { color: green; }`);
 
@@ -333,6 +336,7 @@ ref.value = 'updated'
 
       const lassFile = join(testDir, 'empty-preamble.lass');
       await writeFile(lassFile, `---
+---
 .test { margin: 0; }`);
 
       const cssVirtualId = getCssVirtualId(lassFile);
@@ -372,7 +376,8 @@ ref.value = 'updated'
       const lassFile = join(testDir, 'expressions.lass');
       await writeFile(
         lassFile,
-        `const color = "blue"
+        `---
+const color = "blue"
 ---
 .box { color: {{ color }}; }`
       );
@@ -391,7 +396,8 @@ ref.value = 'updated'
       const lassFile = join(testDir, 'arithmetic.lass');
       await writeFile(
         lassFile,
-        `const gap = 23
+        `---
+const gap = 23
 ---
 .box { padding: {{ gap * 2 }}px; }`
       );
@@ -409,7 +415,8 @@ ref.value = 'updated'
       const lassFile = join(testDir, 'ternary.lass');
       await writeFile(
         lassFile,
-        `const darkMode = true
+        `---
+const darkMode = true
 ---
 body { background: {{ darkMode ? '#1a1a1a' : '#ffffff' }}; }`
       );
@@ -427,7 +434,8 @@ body { background: {{ darkMode ? '#1a1a1a' : '#ffffff' }}; }`
       const lassFile = join(testDir, 'function.lass');
       await writeFile(
         lassFile,
-        `function px(n) { return n + 'px' }
+        `---
+function px(n) { return n + 'px' }
 ---
 .box { margin: {{ px(16) }}; }`
       );
@@ -445,7 +453,8 @@ body { background: {{ darkMode ? '#1a1a1a' : '#ffffff' }}; }`
       const lassFile = join(testDir, 'multiple.lass');
       await writeFile(
         lassFile,
-        `const top = 10
+        `---
+const top = 10
 const right = 20
 ---
 .box { margin: {{ top }}px {{ right }}px; }`
@@ -464,7 +473,8 @@ const right = 20
       const lassFile = join(testDir, 'selector.lass');
       await writeFile(
         lassFile,
-        `const tag = 'article'
+        `---
+const tag = 'article'
 ---
 {{ tag }} { display: block; }`
       );
@@ -482,7 +492,8 @@ const right = 20
       const lassFile = join(testDir, 'nested.lass');
       await writeFile(
         lassFile,
-        `const theme = { colors: { primary: '#3b82f6' } }
+        `---
+const theme = { colors: { primary: '#3b82f6' } }
 ---
 .button { background: {{ theme.colors.primary }}; }`
       );
@@ -501,7 +512,8 @@ const right = 20
       // Story 2.5: {{ }} IS now processed inside strings
       await writeFile(
         lassFile,
-        `const name = "world"
+        `---
+const name = "world"
 ---
 .greeting { content: "Hello {{ name }}!"; }`
       );
@@ -522,7 +534,8 @@ const right = 20
       const lassFile = join(testDir, 'array-map.lass');
       await writeFile(
         lassFile,
-        `const colors = [{name: "primary", value: "blue"}, {name: "secondary", value: "red"}]
+        `---
+const colors = [{name: "primary", value: "blue"}, {name: "secondary", value: "red"}]
 ---
 :root {
   {{ colors.map(c => \`--\${c.name}: \${c.value};\`) }}
@@ -545,7 +558,8 @@ const right = 20
       const lassFile = join(testDir, 'null-value.lass');
       await writeFile(
         lassFile,
-        `const value = null
+        `---
+const value = null
 ---
 .box {
   color: red{{ value }};
@@ -568,7 +582,8 @@ const right = 20
       const lassFile = join(testDir, 'undefined-value.lass');
       await writeFile(
         lassFile,
-        `const value = undefined
+        `---
+const value = undefined
 ---
 .box {
   color: blue{{ value }};
@@ -703,7 +718,8 @@ const right = 20
       const lassFile = join(testDir, 'themed.module.lass');
       await writeFile(
         lassFile,
-        `const color = 'blue'
+        `---
+const color = 'blue'
 ---
 .button { background: {{ color }}; }`
       );
@@ -818,7 +834,8 @@ const right = 20
       const lassFile = join(testDir, 'using-dep.lass');
       await writeFile(
         lassFile,
-        `import tokens from './tokens.json' with { type: 'json' }
+        `---
+import tokens from './tokens.json' with { type: 'json' }
 ---
 .box { color: {{ tokens.color }}; }`
       );
@@ -881,7 +898,8 @@ const right = 20
       const lassFile = join(testDir, 'dep-hmr.lass');
       await writeFile(
         lassFile,
-        `import t from './dep-tokens.json' with { type: 'json' }
+        `---
+import t from './dep-tokens.json' with { type: 'json' }
 ---
 .box { font-size: {{ t.size }}; }`
       );
@@ -918,7 +936,8 @@ const right = 20
       const lassFile = join(testDir, 'with-json.lass');
       await writeFile(
         lassFile,
-        `import tokens from './tokens.json' with { type: 'json' }
+        `---
+import tokens from './tokens.json' with { type: 'json' }
 ---
 .btn { background: {{ tokens.primary }}; }`
       );
@@ -937,7 +956,8 @@ const right = 20
       const lassFile = join(testDir, 'multi-import.lass');
       await writeFile(
         lassFile,
-        `import { colors } from './theme.js'
+        `---
+import { colors } from './theme.js'
 import { spacing } from './layout.js'
 ---
 .box { color: {{ colors.primary }}; padding: {{ spacing.md }}; }`
@@ -961,7 +981,8 @@ import { spacing } from './layout.js'
       const lassFile = join(testDir, 'json-import.lass');
       await writeFile(
         lassFile,
-        `import tokens from './theme-tokens.json' with { type: 'json' }
+        `---
+import tokens from './theme-tokens.json' with { type: 'json' }
 ---
 .box { color: {{ tokens.color }}; }`
       );
@@ -985,7 +1006,8 @@ import { spacing } from './layout.js'
       // Note: No "with { type: 'json' }" assertion - plugin should add it
       await writeFile(
         lassFile,
-        `import data from './auto-assert.json'
+        `---
+import data from './auto-assert.json'
 ---
 .text { font-size: {{ data.size }}; }`
       );
@@ -1009,7 +1031,8 @@ import { spacing } from './layout.js'
       // Explicit assertion should be preserved
       await writeFile(
         lassFile,
-        `import data from './explicit-assert.json' with { type: 'json' }
+        `---
+import data from './explicit-assert.json' with { type: 'json' }
 ---
 .gap { margin: {{ data.gap }}; }`
       );
@@ -1032,7 +1055,8 @@ import { spacing } from './layout.js'
       const lassFile = join(testDir, 'js-import.lass');
       await writeFile(
         lassFile,
-        `import { PRIMARY } from './constants.mjs'
+        `---
+import { PRIMARY } from './constants.mjs'
 ---
 .primary { color: {{ PRIMARY }}; }`
       );
