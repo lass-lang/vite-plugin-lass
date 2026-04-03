@@ -1,6 +1,6 @@
 {
   "name": "@lass-lang/vite-plugin-lass",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Vite plugin for Lass language",
   "author": "Long-lazuli",
   "type": "module",
@@ -29,8 +29,8 @@
     "release": "pnpm build && changeset publish"
   },
   "dependencies": {
-    "@lass-lang/core": "^0.0.1",
-    "@lass-lang/plugin-utils": "^0.0.1"
+    "@lass-lang/core": "^0.1.0",
+    "@lass-lang/plugin-utils": "^0.1.0"
   },
   "peerDependencies": {
     "vite": "^5.0.0 || ^6.0.0"
